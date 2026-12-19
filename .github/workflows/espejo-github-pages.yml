@@ -15,6 +15,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write # para el paso que evita la desactivación por inactividad
 
 concurrency:
   group: pages
@@ -49,3 +50,13 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # GitHub desactiva los workflows programados tras 60 días sin actividad en el
+  # repo. Volver a "habilitar" el workflow por API reinicia ese contador.
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/espejo-github-pages.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
