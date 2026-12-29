@@ -55,7 +55,7 @@ function propagarOrigen() {
 /** Borra lo que dejó la antigua etiqueta de Google a quien la aceptó en su día. */
 function limpiarRastroAntiguo() {
   try {
-    localStorage.removeItem("relleu-cookies-v1");
+    for (const k of ["relleu-cookies-v1", "_gcl_ls"]) localStorage.removeItem(k);
     for (const dominio of ["", `; domain=.${location.hostname.replace(/^www\./, "")}`]) {
       document.cookie = `_gcl_au=; Max-Age=0; path=/${dominio}`;
     }
