@@ -118,12 +118,13 @@ export function initSharedJS() {
   }
 
   function closeMenu() {
+    if (!mainNav?.classList.contains("nav-open")) return;
     mainNav?.classList.remove("nav-open");
     menuToggle?.classList.remove("open");
     menuToggle?.setAttribute("aria-label", "Abrir menú");
     document.body.style.overflow = "";
-    // Devolver el nav al header
-    siteHeader?.appendChild(mainNav!);
+    // Devolver el nav a su sitio, entre el logo y el botón
+    siteHeader?.insertBefore(mainNav!, siteHeader.querySelector(".header-actions"));
   }
 
   menuToggle?.addEventListener("click", () => {
