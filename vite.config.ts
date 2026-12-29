@@ -52,6 +52,20 @@ function reviewsDevApi(env: Record<string, string>): Plugin {
   };
 }
 
+/** Última copia de las reseñas que está publicada en la web, por si Google falla. */
+async function publishedReviews(): Promise<ReviewsPayload | null> {
+  try {
+    const res = await fetch("https://relleupsicologia.com/api/reviews", {
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as ReviewsPayload;
+    return data.total && Array.isArray(data.reviews) ? data : null;
+  } catch {
+    return null;
+  }
+}
+
 // Para el espejo sin Worker (GitHub Pages): guarda las reseñas como archivo
 // estático en dist/api/reviews. Solo con STATIC_REVIEWS=1; en Cloudflare
 // ese archivo taparía al Worker.
@@ -65,7 +79,16 @@ function staticReviews(env: Record<string, string>): Plugin {
         const data = await fetchGoogleReviews(env);
         this.emitFile({ type: "asset", fileName: "api/reviews", source: JSON.stringify(data) });
       } catch (err) {
-        this.warn(`[reviews] sin reseñas en el espejo: ${(err as Error).message}`);
+        const motivo = (err as Error).message.replace(/\s+/g, " ");
+        // Aviso visible en el resumen de GitHub Actions (el build no falla)
+        console.log(`::warning::[reviews] Google no devuelve las reseñas: ${motivo}`);
+        const previas = await publishedReviews();
+        if (previas) {
+          this.emitFile({ type: "asset", fileName: "api/reviews", source: JSON.stringify(previas) });
+          this.warn(`[reviews] se conserva la última copia publicada (${previas.fetchedAt})`);
+        } else {
+          this.warn("[reviews] sin reseñas en el espejo: tampoco hay copia anterior");
+        }
       }
     },
   };

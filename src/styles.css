@@ -2301,29 +2301,38 @@ body.reviews-error .reviews-fallback {
 
 .faq-item a { color: var(--brand); text-decoration: underline; }
 
-/* ── Aviso de cookies ── */
-.cookie-banner {
-  position: fixed;
-  left: 50%;
-  bottom: 1rem;
-  transform: translateX(-50%);
-  width: min(560px, 92vw);
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.9rem 1.1rem;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow: var(--shadow-soft);
-  font-size: 0.88rem;
-  color: var(--muted);
+/* ── Botón de la cabecera: texto corto cuando no cabe el completo ── */
+.cta-corto { display: none; }
+
+@media (max-width: 520px) {
+  .cta-largo { display: none; }
+  .cta-corto { display: inline; }
+  .section-cta .btn { white-space: normal; text-align: center; }
 }
 
-.cookie-banner-actions { display: flex; gap: 0.5rem; flex-shrink: 0; }
+/* ── Barra de contacto fija (solo móvil) ── */
+.mobile-cta { display: none; }
 
-@media (max-width: 600px) {
-  .cookie-banner { flex-direction: column; align-items: stretch; text-align: center; }
-  .cookie-banner-actions { justify-content: center; }
+@media (max-width: 860px) {
+  .mobile-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0.25s;
+  }
+
+  .mobile-cta.visible { transform: none; visibility: visible; }
+  .mobile-cta .btn { flex: 1; padding-inline: 0.8rem; }
+
+  /* Que la barra no tape el final del pie */
+  .site-footer { padding-bottom: 4.5rem; }
 }

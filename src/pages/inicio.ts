@@ -1,4 +1,4 @@
-import { renderHeader, renderFooter } from "../layout";
+import { renderHeader, renderFooter, WHATSAPP_URL } from "../layout";
 import { renderRatingBadge, renderHeroReview, renderReviewsSection } from "../reviews";
 
 export const html = `
@@ -24,7 +24,7 @@ export const html = `
           </div>
           <div class="hero-actions">
             <a class="btn" href="#contacto">Empieza tu proceso</a>
-            <a class="btn btn-ghost" href="https://wa.me/34619781400" target="_blank" rel="noreferrer">WhatsApp</a>
+            <a class="btn btn-ghost" href="${WHATSAPP_URL}" target="_blank" rel="noreferrer">WhatsApp</a>
           </div>
           ${renderRatingBadge()}
         </div>
@@ -110,7 +110,7 @@ export const html = `
             <div class="para-mi-icon">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C12.8 7.5 16.5 11.2 22 12 16.5 12.8 12.8 16.5 12 22 11.2 16.5 7.5 12.8 2 12 7.5 11.2 11.2 7.5 12 2Z"/></svg>
             </div>
-            <p>Si te agobia cómo conllevar el verano y la oposición</p>
+            <p>Si te agobia cómo conllevar tu vida y la oposición</p>
           </div>
           <div class="para-mi-item">
             <div class="para-mi-icon">
@@ -209,10 +209,10 @@ export const html = `
         </div>
         <div class="pricing-pair reveal">
           <div class="pricing-info-card">
-            <p class="eyebrow">Primera sesión al 50%</p>
+            <p class="eyebrow">Primera sesión con 25% de descuento</p>
             <div class="precio-display" style="display: flex; align-items: baseline; gap: 0.5rem;">
-              <span style="font-family: 'Cormorant Garamond', serif; font-size: 3.2rem; font-weight: 700; color: var(--brand); line-height: 1;">25€</span>
-              <span style="font-size: 0.85rem; color: var(--muted); text-decoration: line-through;">50€</span>
+              <span style="font-family: 'Cormorant Garamond', serif; font-size: 3.2rem; font-weight: 700; color: var(--brand); line-height: 1;">45€</span>
+              <span style="font-size: 0.85rem; color: var(--muted); text-decoration: line-through;">60€</span>
             </div>
             <p>Un primer espacio para conocernos, entender tu momento y valorar con calma si este acompañamiento es para ti.</p>
           </div>
@@ -221,12 +221,12 @@ export const html = `
             <div style="padding: 0.5rem 0 0.75rem; border-bottom: 1px solid var(--dark-border);">
               <span style="display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--dark-muted); margin-bottom: 0.4rem;">A partir de</span>
               <div style="display: flex; align-items: baseline; gap: 0.45rem;">
-                <span style="font-family: 'Cormorant Garamond', serif; font-size: 3.2rem; font-weight: 700; color: var(--dark-text); line-height: 1;">40€</span>
+                <span style="font-family: 'Cormorant Garamond', serif; font-size: 3.2rem; font-weight: 700; color: var(--dark-text); line-height: 1;">45€</span>
                 <span style="color: var(--dark-muted); font-size: 0.85rem;">/ sesión</span>
               </div>
             </div>
             <div style="display: flex; flex-direction: column; gap: 0.35rem;">
-              <span style="color: var(--dark-muted); font-size: 0.88rem;">Primera sesión al 50%</span>
+              <span style="color: var(--dark-muted); font-size: 0.88rem;">Primera sesión con 25% de descuento</span>
               <span style="color: var(--dark-muted); font-size: 0.88rem;">Pack de 4 sesiones con descuento</span>
             </div>
             <a class="btn" href="/precios">Consultar tarifas</a>
@@ -249,7 +249,7 @@ export const html = `
           </details>
           <details class="faq-item">
             <summary>¿Cuánto cuesta una sesión?</summary>
-            <p>La primera sesión cuesta 25&nbsp;€ (50% de descuento). La sesión individual cuesta 50&nbsp;€ y el pack de 4 sesiones 160&nbsp;€ (40&nbsp;€ por sesión). <a href="/precios">Ver todas las tarifas</a>.</p>
+            <p>La primera sesión cuesta <strong>45&nbsp;€ (25% de descuento)</strong>. La sesión individual cuesta <strong>60&nbsp;€</strong> y el pack de 4 sesiones cuesta <strong>180&nbsp;€ (45&nbsp;€ por sesión)</strong>. <a href="/precios">Ver todas las tarifas</a>.</p>
           </details>
           <details class="faq-item">
             <summary>¿Para qué oposiciones es este acompañamiento?</summary>
@@ -282,7 +282,7 @@ export const html = `
             y que juntos podamos valorar si este acompañamiento es lo que necesitas.
           </p>
           <div class="contact-direct">
-            <a href="https://wa.me/34619781400" class="contact-link" target="_blank" rel="noreferrer">
+            <a href="${WHATSAPP_URL}" class="contact-link" target="_blank" rel="noreferrer">
               <svg viewBox="0 0 24 24" fill="currentColor">
                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
               </svg>
@@ -301,7 +301,7 @@ export const html = `
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
-            Primera sesión al 50%
+            Primera sesión con 25% de descuento
           </div>
           <div class="form-group">
             <label for="nombre">Nombre y apellidos</label>

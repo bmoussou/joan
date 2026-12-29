@@ -1,7 +1,7 @@
 import "./styles.css";
 import emailjs from "@emailjs/browser";
 import { setupRecaptcha } from "./recaptcha";
-import { trackConversion } from "./analytics";
+import { contar } from "./analytics";
 import { initSharedJS } from "./layout";
 import { initReviews } from "./reviews";
 
@@ -99,7 +99,7 @@ if (form) {
       await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form);
       btn.textContent = "Enviado. Te respondo pronto.";
       btn.classList.add("btn-success");
-      trackConversion("lead");
+      contar("formulario");
       form.reset();
     } catch {
       btn.textContent = "Error al enviar. Inténtalo de nuevo.";

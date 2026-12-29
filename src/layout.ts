@@ -1,5 +1,10 @@
 import { initAnalytics } from "./analytics";
 
+/** WhatsApp de Joan con el primer mensaje ya escrito, para que escribir cueste menos. */
+export const WHATSAPP_URL = `https://wa.me/34619781400?text=${encodeURIComponent(
+  "Hola, Joan. Estoy opositando y me gustaría información sobre el acompañamiento."
+)}`;
+
 type Page = "main" | "sobre" | "como" | "precios";
 
 export function renderHeader(page: Page) {
@@ -20,7 +25,7 @@ export function renderHeader(page: Page) {
       <a href="${page === "main" ? "#contacto" : "/#contacto"}">Contacto</a>
     </nav>
     <div class="header-actions">
-      <a class="btn btn-small" href="${page === "main" ? "#contacto" : "/#contacto"}">Primera sesión al 50%</a>
+      <a class="btn btn-small" href="${page === "main" ? "#contacto" : "/#contacto"}" aria-label="Primera sesión con 25% de descuento"><span class="cta-largo">Primera sesión con 25% de descuento</span><span class="cta-corto">1.ª sesión −25%</span></a>
     </div>
     <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
       <span></span><span></span><span></span>
@@ -46,16 +51,21 @@ export const renderFooter = `
         <a href="/#contacto">Contacto</a>
       </nav>
       <div class="footer-contact">
-        <a href="https://wa.me/34619781400" target="_blank" rel="noreferrer">WhatsApp</a>
+        <a href="${WHATSAPP_URL}" target="_blank" rel="noreferrer">WhatsApp</a>
         <a href="mailto:relleupsicologia@gmail.com">Email</a>
       </div>
     </div>
     <div class="footer-copy">
       <div class="container">
-        <p>&copy; 2026 Joan Agudo Ramon &middot; Relleu</p>
+        <p>&copy; ${new Date().getFullYear()} Joan Agudo Ramon &middot; Relleu</p>
       </div>
     </div>
   </footer>
+
+  <div class="mobile-cta" id="mobile-cta">
+    <a class="btn btn-ghost" href="${WHATSAPP_URL}" target="_blank" rel="noreferrer">WhatsApp</a>
+    <a class="btn" href="/#contacto">Pedir primera sesión</a>
+  </div>
 `;
 
 export function initSharedJS() {
@@ -81,6 +91,19 @@ export function initSharedJS() {
     () => siteHeader?.classList.toggle("scrolled", window.scrollY > 60),
     { passive: true }
   );
+
+  // Barra de contacto en móvil: aparece al bajar y se esconde al llegar al formulario
+  const mobileCta = document.querySelector<HTMLElement>("#mobile-cta");
+  if (mobileCta) {
+    const contacto = document.querySelector<HTMLElement>("#contacto");
+    const updateCta = () => {
+      const enFormulario =
+        !!contacto && contacto.getBoundingClientRect().top < window.innerHeight * 0.75;
+      mobileCta.classList.toggle("visible", window.scrollY > 500 && !enFormulario);
+    };
+    window.addEventListener("scroll", updateCta, { passive: true });
+    updateCta();
+  }
 
   const menuToggle = document.querySelector<HTMLButtonElement>("#menu-toggle");
   const mainNav = document.querySelector<HTMLElement>("#main-nav");

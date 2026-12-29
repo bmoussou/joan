@@ -49,6 +49,18 @@ Sin clave, la web funciona igual pero sin reseñas (así es como se ve si Google
 Build: `npm run build` · Deploy: `npx wrangler deploy` (lo hace Cloudflare automáticamente
 al subir a GitHub si el repo está conectado).
 
+## Medición sin cookies
+
+La web no usa cookies de analítica ni publicidad, por eso no hay aviso. `src/analytics.ts`
+envía cada entrada, clic en WhatsApp o email y formulario enviado a un Worker aparte
+(`worker/contador.ts`, `wrangler.contador.jsonc`), que solo suma totales por día.
+
+- Los anuncios enlazan con `?o=anuncio-opositores` o `?o=anuncio-ansiedad`; así se sabe qué
+  grupo trae contactos. El origen pasa de página en página por la URL, sin guardarlo.
+- Ver los totales: `npm run metricas` (hay que haber iniciado sesión con `npx wrangler login`).
+- Google Ads ya no recibe conversiones: allí se miran clics y coste, y aquí los contactos.
+- Durante los bloqueos de LaLiga el contador puede perder datos (usa IPs de Cloudflare).
+
 ## Bloqueos de LaLiga (IPs de Cloudflare)
 
 Durante los partidos, LaLiga hace que las operadoras españolas bloqueen IPs compartidas

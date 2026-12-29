@@ -1,0 +1,11 @@
+{
+  // Contador anónimo de contactos. Desplegar: npx wrangler deploy -c wrangler.contador.jsonc
+  "name": "relleu-contador",
+  "account_id": "0645a1ea97ab3e5b4c9d8f1cd0c13f31",
+  "main": "worker/contador.ts",
+  "compatibility_date": "2026-04-12",
+  "workers_dev": true,
+  "d1_databases": [
+    { "binding": "DB", "database_name": "relleu-contador", "database_id": "a130f80b-563e-4768-aea4-568f83f3cdc2" }
+  ]
+}

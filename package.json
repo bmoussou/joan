@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "metricas": "npx wrangler d1 execute relleu-contador -c wrangler.contador.jsonc --remote --command \"SELECT dia, evento, origen, SUM(n) AS total FROM totales GROUP BY dia, evento, origen ORDER BY dia DESC, evento\""
   },
   "devDependencies": {
     "typescript": "^5.9.3",

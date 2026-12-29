@@ -24,7 +24,7 @@ export const html = `
         <h2 class="prose-h2">Hola, soy Joan.</h2>
         <div class="prose">
           <p class="prose-lead">Psicólogo y opositor PIR.</p>
-          <p>Este enero me presenté al PIR, un examen en el que más de 4.000 personas compiten por poco más de 270 plazas. Y sí… fue duro.</p>
+          <p>En enero de 2026 me presenté al PIR, un examen en el que más de 4.000 personas compiten por poco más de 270 plazas. Y sí… fue duro.</p>
           <p>Duro decir muchos "no" a planes que me apetecían.<br>
           Duro estudiar seis o siete días a la semana durante infinitas horas.<br>
           Duro hacer simulacros malos y dudar de todo.<br>
@@ -72,7 +72,7 @@ export const html = `
     <section class="section section-dark">
       <div class="container section-cta reveal">
         <a class="btn" href="/como-funciona">Ver cómo funciona el acompañamiento</a>
-        <a class="btn btn-ghost" href="/#contacto">Reservar primera sesión al 50%</a>
+        <a class="btn btn-ghost" href="/#contacto">Reservar primera sesión con 25% de descuento</a>
       </div>
     </section>
 

@@ -95,8 +95,8 @@ export function renderReviewsSection() {
         </div>
 
         <div class="reviews-cta reveal">
-          <p>¿Quieres que tu proceso empiece también así?</p>
-          <a class="btn" href="#contacto">Primera sesión al 50%</a>
+          <p>¿Te gustaría dar el primer paso?</p>
+          <a class="btn" href="#contacto">Primera sesión con 25% de descuento</a>
         </div>
       </div>
     </section>`;
