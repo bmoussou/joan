@@ -1,5 +1,6 @@
 import { renderHeader, renderFooter, WHATSAPP_URL } from "../layout";
 import { renderRatingBadge, renderHeroReview, renderReviewsSection } from "../reviews";
+import { renderTarifas } from "../tarifas";
 
 export const html = `
   ${renderHeader("main")}
@@ -207,31 +208,7 @@ export const html = `
           <p style="font-size: 0.97rem; color: var(--muted); line-height: 1.8;">Como opositor que he sido, sé el valor que tiene el tiempo durante una oposición. Por eso, para ponértelo más fácil, las sesiones serán online, para que puedas cuidarte sin añadir más desplazamientos ni complicaciones.</p>
           <p style="font-size: 0.97rem; color: var(--muted); line-height: 1.8;">Valoraremos juntos si necesitas un acompañamiento semanal o quincenal, adaptándolo siempre a tu ritmo, tu momento y tus necesidades.</p>
         </div>
-        <div class="pricing-pair reveal">
-          <div class="pricing-info-card">
-            <p class="eyebrow">Primera sesión con 25% de descuento</p>
-            <div class="precio-display" style="display: flex; align-items: baseline; gap: 0.5rem;">
-              <span style="font-family: 'Cormorant Garamond', serif; font-size: 3.2rem; font-weight: 700; color: var(--brand); line-height: 1;">45€</span>
-              <span style="font-size: 0.85rem; color: var(--muted); text-decoration: line-through;">60€</span>
-            </div>
-            <p>Un primer espacio para conocernos, entender tu momento y valorar con calma si este acompañamiento es para ti.</p>
-          </div>
-          <div class="pricing-info-card pricing-info-card-dark">
-            <p class="eyebrow" style="color: var(--brand-light)">Sesiones</p>
-            <div style="padding: 0.5rem 0 0.75rem; border-bottom: 1px solid var(--dark-border);">
-              <span style="display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--dark-muted); margin-bottom: 0.4rem;">A partir de</span>
-              <div style="display: flex; align-items: baseline; gap: 0.45rem;">
-                <span style="font-family: 'Cormorant Garamond', serif; font-size: 3.2rem; font-weight: 700; color: var(--dark-text); line-height: 1;">45€</span>
-                <span style="color: var(--dark-muted); font-size: 0.85rem;">/ sesión</span>
-              </div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 0.35rem;">
-              <span style="color: var(--dark-muted); font-size: 0.88rem;">Primera sesión con 25% de descuento</span>
-              <span style="color: var(--dark-muted); font-size: 0.88rem;">Pack de 4 sesiones con descuento</span>
-            </div>
-            <a class="btn" href="/precios">Consultar tarifas</a>
-          </div>
-        </div>
+        ${renderTarifas("#contacto")}
       </div>
     </section>
 

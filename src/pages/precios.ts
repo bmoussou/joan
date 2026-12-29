@@ -1,4 +1,5 @@
 import { renderHeader, renderFooter } from "../layout";
+import { renderTarifas } from "../tarifas";
 
 export const html = `
   ${renderHeader("precios")}
@@ -18,44 +19,7 @@ export const html = `
     <section class="section" id="tarifas">
       <div class="container">
 
-        <div class="precios-grid reveal">
-
-          <div class="precio-card">
-            <p class="eyebrow">Primera sesión con 25% de descuento</p>
-            <div class="precio-card-price" style="display: flex; align-items: baseline; gap: 0.5rem;">
-              <span class="precio-big">45€</span>
-              <span style="font-size: 0.95rem; color: var(--muted); text-decoration: line-through;">60€</span>
-            </div>
-            <h3>Primera sesión</h3>
-            <p>Un primer espacio para conocernos, entender tu momento y valorar con calma si este acompañamiento es para ti.</p>
-            <a class="btn btn-ghost" href="/#contacto" style="margin-top: auto">Reservar ahora</a>
-          </div>
-
-          <div class="precio-card">
-            <p class="eyebrow">Sesión individual</p>
-            <div class="precio-card-price">
-              <span class="precio-big">60€</span>
-              <span class="precio-per">/ sesión</span>
-            </div>
-            <h3>Sesión individual</h3>
-            <p>Un espacio centrado en ti, en lo que necesitas ahora y en cómo acompañarte en este momento.</p>
-            <a class="btn btn-ghost" href="/#contacto" style="margin-top: auto">Reservar ahora</a>
-          </div>
-
-          <div class="precio-card precio-card-featured">
-            <div class="precio-card-badge">Más popular</div>
-            <p class="eyebrow" style="color: var(--brand-light)">Pack</p>
-            <div class="precio-card-price">
-              <span class="precio-big">180€</span>
-              <span class="precio-per">/ 4 sesiones</span>
-            </div>
-            <span class="precio-save">Te ahorras 60€</span>
-            <h3>Pack de 4 sesiones</h3>
-            <p>4 sesiones para dar continuidad al proceso, profundizar en lo importante y avanzar con mayor estabilidad.</p>
-            <a class="btn" href="/#contacto" style="margin-top: auto">Reservar ahora</a>
-          </div>
-
-        </div>
+        ${renderTarifas()}
 
         <div class="precio-referral reveal">
           <div class="precio-referral-icon">

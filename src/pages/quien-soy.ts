@@ -72,7 +72,7 @@ export const html = `
     <section class="section section-dark">
       <div class="container section-cta reveal">
         <a class="btn" href="/como-funciona">Ver cómo funciona el acompañamiento</a>
-        <a class="btn btn-ghost" href="/#contacto">Reservar primera sesión con 25% de descuento</a>
+        <a class="btn btn-ghost" href="/#contacto">Primera sesión con 25% de descuento</a>
       </div>
     </section>
 
