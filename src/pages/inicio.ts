@@ -2,6 +2,18 @@ import { renderHeader, renderFooter, WHATSAPP_URL } from "../layout";
 import { renderRatingBadge, renderHeroReview, renderReviewsSection } from "../reviews";
 import { renderTarifas } from "../tarifas";
 
+// Las 50 provincias, Ceuta y Melilla
+const PROVINCIAS = [
+  "A Coruña", "Álava", "Albacete", "Alicante", "Almería", "Asturias", "Ávila", "Badajoz",
+  "Barcelona", "Bizkaia", "Burgos", "Cáceres", "Cádiz", "Cantabria", "Castellón", "Ceuta",
+  "Ciudad Real", "Córdoba", "Cuenca", "Gipuzkoa", "Girona", "Granada", "Guadalajara", "Huelva",
+  "Huesca", "Illes Balears", "Jaén", "La Rioja", "Las Palmas", "León", "Lleida", "Lugo",
+  "Madrid", "Málaga", "Melilla", "Murcia", "Navarra", "Ourense", "Palencia", "Pontevedra",
+  "Salamanca", "Santa Cruz de Tenerife", "Segovia", "Sevilla", "Soria", "Tarragona", "Teruel", "Toledo",
+  "Valencia", "Valladolid", "Zamora", "Zaragoza",
+  "Fuera de España",
+];
+
 export const html = `
   ${renderHeader("main")}
 
@@ -281,16 +293,25 @@ export const html = `
             Primera sesión con 25% de descuento
           </div>
           <div class="form-group">
-            <label for="nombre">Nombre y apellidos</label>
-            <input id="nombre" name="nombre" type="text" placeholder="Tu nombre completo" required />
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="given-name" placeholder="¿Cómo te llamas?" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="edad">Edad</label>
+              <input id="edad" name="edad" type="number" inputmode="numeric" min="16" max="99" placeholder="27" required />
+            </div>
+            <div class="form-group">
+              <label for="provincia">Provincia</label>
+              <select id="provincia" name="provincia" autocomplete="address-level1" required>
+                <option value="" disabled selected>Elige una</option>
+                ${PROVINCIAS.map((p) => `<option>${p}</option>`).join("")}
+              </select>
+            </div>
           </div>
           <div class="form-group">
-            <label for="email">Correo electrónico</label>
-            <input id="email" name="email" type="email" placeholder="tu@email.com" required />
-          </div>
-          <div class="form-group">
-            <label for="telefono">Número de teléfono <span class="field-optional">(opcional)</span></label>
-            <input id="telefono" name="telefono" type="tel" placeholder="+34 600 000 000" />
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="600 000 000" pattern="(\\D*\\d){9,15}\\D*" title="Escribe un teléfono de al menos 9 cifras" required />
           </div>
           <div class="form-group">
             <label for="oposicion">¿Qué oposición estás realizando?</label>

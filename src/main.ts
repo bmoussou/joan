@@ -96,7 +96,11 @@ if (form) {
     btn.textContent = "Enviando…";
     btn.disabled = true;
     try {
-      await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form);
+      // El teléfono, la edad y la provincia van también dentro del mensaje: así llegan
+      // aunque la plantilla de EmailJS no tenga esos campos.
+      const datos = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      datos.mensaje = `Teléfono: ${datos.telefono} · Edad: ${datos.edad} · Provincia: ${datos.provincia} · Mensaje: ${datos.mensaje}`;
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, datos);
       btn.textContent = "Enviado. Te respondo pronto.";
       btn.classList.add("btn-success");
       contar("formulario");

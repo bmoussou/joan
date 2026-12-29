@@ -43,7 +43,7 @@ function loadScript(): Promise<Grecaptcha> {
 }
 
 /**
- * Prepara el captcha dentro del formulario (sendForm envía el token como un campo más)
+ * Prepara el captcha dentro del formulario (el token viaja como un campo más del formulario)
  * y devuelve una función que pide un token nuevo antes de cada envío.
  */
 export function setupRecaptcha(form: HTMLFormElement): () => Promise<string> {
